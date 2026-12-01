@@ -8,22 +8,27 @@ volumes:
 services:
   traefik:
     image: traefik:v3.0
-    env_file:
-      - .env
     restart: unless-stopped
     environment:
+      # Only what generate_dynamic_config.sh needs; do not pass the full .env
+      - CKAN_SITE_URL=${CKAN_SITE_URL}
       - TRAEFIK_PROVIDERS_FILE_FILENAME=/traefik-config/dynamic.yml
       - TRAEFIK_PROVIDERS_FILE_WATCH=true
       - TRAEFIK_ENTRYPOINTS_WEB_ADDRESS=:80
       - TRAEFIK_ENTRYPOINTS_WEBSECURE_ADDRESS=:443
       - TRAEFIK_CERTIFICATESRESOLVERS_MYRESOLVER_ACME_STORAGE=/letsencrypt/acme.json
       - TRAEFIK_CERTIFICATESRESOLVERS_MYRESOLVER_ACME_TLSCHALLENGE=true
-      - TRAEFIK_LOG_LEVEL=DEBUG
+      - TRAEFIK_LOG_LEVEL=INFO
       - TRAEFIK_LOG=true
       - TRAEFIK_LOG_FORMAT=common
-      - TRAEFIK_ACCESSLOG=false
-      - TRAEFIK_ACCESSLOG_FILEPATH=/var/log/traefik/access.log
-      - TRAEFIK_ACCESSLOG_FORMAT=common
+      # Access log to stdout (docker logs), JSON incl. ClientHost
+      - TRAEFIK_ACCESSLOG=true
+      - TRAEFIK_ACCESSLOG_FORMAT=json
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
     entrypoint: ["sh", "-c", "/generate_dynamic_config.sh && traefik"]
     volumes:
       - "traefik-certificates:/letsencrypt"
