@@ -2968,12 +2968,14 @@ a.badge[data-format]:hover {
 }
 
 .awsis-about-objectives-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 2rem;
 }
 
 .awsis-about-objective-card {
+  flex: 0 1 calc((100% - 4rem) / 3);
   background: var(--awsis-white);
   border: 1px solid var(--awsis-gray-200);
   padding: 2rem;
@@ -3201,8 +3203,8 @@ a.badge[data-format]:hover {
     gap: 3rem;
   }
 
-  .awsis-about-objectives-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .awsis-about-objective-card {
+    flex-basis: calc((100% - 2rem) / 2);
   }
 
   .awsis-about-focus-grid {
@@ -3253,8 +3255,8 @@ a.badge[data-format]:hover {
     font-size: 1.75rem;
   }
 
-  .awsis-about-objectives-grid {
-    grid-template-columns: 1fr;
+  .awsis-about-objective-card {
+    flex-basis: 100%;
   }
 
   .awsis-about-cta-title {
