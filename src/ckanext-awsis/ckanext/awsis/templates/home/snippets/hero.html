@@ -14,8 +14,8 @@
 
     <form class="awsis-hero-search" action="{{ h.url_for('dataset.search') }}" method="get">
       <div class="field">
-        <input class="input" type="text" name="q" placeholder="Search datasets, organizations, or topics..."
-               aria-label="Search datasets">
+        <input class="input" type="text" name="q" placeholder="Search resources, organizations, or topics..."
+               aria-label="Search resources">
         <button class="button" type="submit">
           Search
         </button>
@@ -24,7 +24,7 @@
 
     <div class="awsis-hero-cta">
       <a href="{{ h.url_for('dataset.search') }}" class="button is-primary is-medium">
-        Explore Data
+        Explore Resources
       </a>
       <a href="{{ h.url_for('home.about') }}" class="button is-outlined is-medium">
         Learn More
