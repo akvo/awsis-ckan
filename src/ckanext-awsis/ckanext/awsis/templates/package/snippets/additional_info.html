@@ -7,6 +7,12 @@
       <td class="dataset-details">{{ pkg_dict.type_of_resource|join(', ') }}</td>
     </tr>
   {% endif %}
+  {% if pkg_dict.thematic_area %}
+    <tr>
+      <th scope="row" class="dataset-label">{{ _('Thematic Area') }}</th>
+      <td class="dataset-details">{% for name in pkg_dict.thematic_area %}{{ h.awsis_thematic_area_title(name) }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+    </tr>
+  {% endif %}
   {% if pkg_dict.year_of_publication %}
     <tr>
       <th scope="row" class="dataset-label">{{ _('Year of Publication') }}</th>

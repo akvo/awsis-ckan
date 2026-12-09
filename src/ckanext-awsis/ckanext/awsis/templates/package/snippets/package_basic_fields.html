@@ -16,6 +16,20 @@
     </div>
   </div>
 
+  {% set selected_themes = data.thematic_area or [] %}
+  {% if selected_themes is string %}{% set selected_themes = [selected_themes] %}{% endif %}
+  <div class="form-group control-medium">
+    <label class="form-label" for="field-thematic-area">{{ _('Thematic Area') }}</label>
+    <div class="controls">
+      <select id="field-thematic-area" name="thematic_area" data-module="autocomplete" data-module-container-class="awsis-select-list" multiple="multiple" placeholder="{{ _('Please Select') }}">
+        {% for value, label in h.awsis_thematic_area_options() %}
+          <option value="{{ value }}" {% if value in selected_themes %}selected="selected"{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      {% if errors.thematic_area %}<span class="error-block">{{ errors.thematic_area|join(', ') }}</span>{% endif %}
+    </div>
+  </div>
+
   {# Year of Publication: this year preselected on new datasets #}
   {% set selected_year = data.year_of_publication|string if data.year_of_publication else '' %}
   {% if form_style != 'edit' and 'year_of_publication' not in data %}{% set selected_year = h.awsis_current_year() %}{% endif %}

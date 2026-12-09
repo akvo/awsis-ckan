@@ -567,8 +567,9 @@ a:hover {
 }
 
 .awsis-themes-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 2rem;
 }
 
@@ -637,13 +638,7 @@ a:hover {
   background: var(--awsis-gray-50);
 }
 
-.awsis-resource-types .awsis-themes-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.awsis-resource-types .awsis-theme-card {
+.awsis-themes .awsis-theme-card {
   flex: 0 1 calc((100% - 4rem) / 3);
   min-width: 260px;
 }
