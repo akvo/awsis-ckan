@@ -10,6 +10,7 @@ TYPE_OF_RESOURCE = 'type_of_resource'
 
 type_of_resource_list = [
     'Case study',
+    'Blog',
     'Regional and Thematic Overview',
     # Tag names cannot contain "/", so "Handbook / Manuals" is spelled out
     'Handbooks and manuals',
