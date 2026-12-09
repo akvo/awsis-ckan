@@ -6,6 +6,7 @@ import ckan.plugins.toolkit as toolkit
 
 from ckanext.awsis import helpers, validators
 from ckanext.awsis.vocabularies import (
+    THEMATIC_AREA,
     TYPE_OF_RESOURCE,
     create_vocabularies,
     type_of_resource_list,
@@ -56,12 +57,15 @@ class AwsisPlugin(plugins.SingletonPlugin, toolkit.DefaultDatasetForm):
             ),
             'awsis_current_year': helpers.current_year,
             'awsis_type_of_resource_options': lambda: type_of_resource_list,
+            'awsis_thematic_area_options': helpers.thematic_area_options,
+            'awsis_thematic_area_title': helpers.thematic_area_title,
         }
 
     # IFacets
     def _add_facets(self, facets_dict):
         ordered = OrderedDict()
         ordered[f'vocab_{TYPE_OF_RESOURCE}'] = toolkit._('Type of Resource')
+        ordered[f'vocab_{THEMATIC_AREA}'] = toolkit._('Thematic Area')
         ordered[YEAR_OF_PUBLICATION] = toolkit._('Year of Publication')
         ordered.update(facets_dict)
         return ordered
@@ -106,6 +110,11 @@ class AwsisPlugin(plugins.SingletonPlugin, toolkit.DefaultDatasetForm):
                     toolkit.get_validator('not_empty'),
                     toolkit.get_converter('convert_to_tags')(TYPE_OF_RESOURCE),
                 ],
+                # Optional for now: existing datasets have no theme yet
+                THEMATIC_AREA: [
+                    toolkit.get_validator('ignore_missing'),
+                    toolkit.get_converter('convert_to_tags')(THEMATIC_AREA),
+                ],
                 YEAR_OF_PUBLICATION: [
                     # ignore_empty (not ignore_missing): "Not specified"
                     # clears the year
@@ -137,6 +146,10 @@ class AwsisPlugin(plugins.SingletonPlugin, toolkit.DefaultDatasetForm):
                     toolkit.get_converter('convert_from_tags')(
                         TYPE_OF_RESOURCE
                     ),
+                    toolkit.get_validator('ignore_missing'),
+                ],
+                THEMATIC_AREA: [
+                    toolkit.get_converter('convert_from_tags')(THEMATIC_AREA),
                     toolkit.get_validator('ignore_missing'),
                 ],
                 YEAR_OF_PUBLICATION: [

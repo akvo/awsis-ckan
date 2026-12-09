@@ -10,7 +10,12 @@ from ckanext.awsis.dataset_form import (
     HIDDEN_FIELDS,
     YEAR_OF_PUBLICATION_MIN,
 )
-from ckanext.awsis.vocabularies import TYPE_OF_RESOURCE, type_of_resource_list
+from ckanext.awsis.vocabularies import (
+    THEMATIC_AREA,
+    TYPE_OF_RESOURCE,
+    thematic_area_list,
+    type_of_resource_list,
+)
 
 log = logging.getLogger(__name__)
 
@@ -111,45 +116,118 @@ def get_recent_datasets(limit=5):
         return []
 
 
-def get_thematic_areas():
-    """Get thematic areas for the Sundarbans water security project.
+# Display name, card copy and Heroicons (outline) path for each Thematic
+# Area option
+_THEMATIC_AREA_CARDS = {
+    'WaSH': {
+        'title': 'Water, sanitation and hygiene (WaSH)',
+        'description': (
+            'Drinking water, sanitation, health and hygiene, including '
+            'menstrual health.'
+        ),
+        'icon': (
+            'M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c'
+            '-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 '
+            '0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023'
+            '.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 '
+            '9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 '
+            '3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235'
+            '-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5'
+        ),
+    },
+    'Economic security': {
+        'title': 'Economic security',
+        'description': 'Agriculture and alternative livelihoods.',
+        'icon': (
+            'M15 8.25H9m6 3H9m3 6l-3-3h1.5a3 3 0 100-6M21 12a9 9 0 11-18 0 '
+            '9 9 0 0118 0z'
+        ),
+    },
+    'Water resource management': {
+        'title': 'Water resource management',
+        'description': (
+            'Water conservation models and their long-term sustainability.'
+        ),
+        'icon': (
+            'M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 '
+            '0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 '
+            '0113.803-3.7l3.181 3.182m0-4.991v4.99'
+        ),
+    },
+    'Community ownership': {
+        'title': 'Community ownership',
+        'description': (
+            'Communities leading the planning, management and upkeep of '
+            'their own water sources.'
+        ),
+        'icon': (
+            'M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 '
+            '3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 '
+            '21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 '
+            '0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995'
+            ' 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 '
+            '003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 '
+            '11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 '
+            '0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z'
+        ),
+    },
+    'Partnerships for scale': {
+        'title': 'Partnerships for scale',
+        'description': (
+            'Working with partners to bring approaches that work to more '
+            'communities across the region.'
+        ),
+        'icon': (
+            'M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 '
+            '01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 '
+            '00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244'
+        ),
+    },
+}
+
+
+def thematic_area_title(name):
+    """Display name for a Thematic Area vocabulary tag.
+
+    Args:
+        name: Tag name, e.g. 'WaSH'.
 
     Returns:
-        list: List of thematic area dictionaries with title, description,
-              icon, and link.
+        str: Full display name, or the tag name if it has none.
     """
-    return [
-        {
-            'title': 'Water Quality',
-            'description': (
-                'Monitor salinity levels, arsenic contamination, and other '
-                'water quality parameters across the Sundarbans region.'
-            ),
-            'icon': 'water-quality',
-            'link': '/dataset?tags=water-quality',
-            'color': '#03AD8C',
-        },
-        {
-            'title': 'Climate & Weather',
-            'description': (
-                'Track rainfall patterns, temperature changes, and extreme '
-                'weather events affecting water availability.'
-            ),
-            'icon': 'climate',
-            'link': '/dataset?tags=climate',
-            'color': '#1E5F74',
-        },
-        {
-            'title': 'Infrastructure',
-            'description': (
-                'Map water supply infrastructure, treatment facilities, and '
-                'distribution networks.'
-            ),
-            'icon': 'infrastructure',
-            'link': '/dataset?tags=infrastructure',
-            'color': '#8B7355',
-        },
-    ]
+    return _THEMATIC_AREA_CARDS.get(name, {}).get('title', name)
+
+
+def thematic_area_options():
+    """Get Thematic Area options for the dataset form.
+
+    Returns:
+        list: (tag name, display name) tuples in vocabulary order.
+    """
+    return [(name, thematic_area_title(name)) for name in thematic_area_list]
+
+
+def get_thematic_areas():
+    """Get Thematic Area cards for the homepage.
+
+    Returns:
+        list: One dictionary per vocabulary option, in vocabulary order,
+              with title, description, icon (SVG path) and link.
+    """
+    cards = []
+    for name in thematic_area_list:
+        card = _THEMATIC_AREA_CARDS.get(name, {})
+        cards.append(
+            {
+                'title': card.get('title', name),
+                'description': card.get('description', ''),
+                'icon': card.get('icon'),
+                'link': toolkit.url_for(
+                    'dataset.search', **{f'vocab_{THEMATIC_AREA}': name}
+                ),
+            }
+        )
+    return cards
 
 
 # Card copy and Heroicons (outline) path for each Type of Resource option

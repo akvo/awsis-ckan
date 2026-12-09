@@ -18,8 +18,21 @@ type_of_resource_list = [
     'Policy briefs',
 ]
 
+THEMATIC_AREA = 'thematic_area'
+
+# Tag names allow only letters, digits, spaces, "-", "_" and ".", so the
+# full display names (with commas and brackets) live in helpers.py
+thematic_area_list = [
+    'WaSH',
+    'Economic security',
+    'Water resource management',
+    'Community ownership',
+    'Partnerships for scale',
+]
+
 VOCABULARIES = {
     TYPE_OF_RESOURCE: type_of_resource_list,
+    THEMATIC_AREA: thematic_area_list,
 }
 
 
