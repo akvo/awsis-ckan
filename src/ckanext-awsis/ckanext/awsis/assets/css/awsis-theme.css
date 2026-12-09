@@ -2853,6 +2853,14 @@ a.badge[data-format]:hover {
   margin: 0 auto;
 }
 
+.awsis-about-hero-intro {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.7;
+  max-width: 680px;
+  margin: 1.5rem auto 0;
+}
+
 /* About Label */
 .awsis-about-label {
   display: inline-block;
@@ -3218,6 +3226,10 @@ a.badge[data-format]:hover {
 
   .awsis-about-hero-subtitle {
     font-size: 1.0625rem;
+  }
+
+  .awsis-about-hero-intro {
+    font-size: 0.9375rem;
   }
 
   .awsis-about-hero-content {
