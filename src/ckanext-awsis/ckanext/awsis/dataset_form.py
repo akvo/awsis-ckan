@@ -18,3 +18,8 @@ DEFAULT_LICENSE_ID = 'other-pd'  # Other (Public Domain)
 # Year of Publication dropdown runs from the current year back to this year;
 # the validator rejects anything outside that range.
 YEAR_OF_PUBLICATION_MIN = 1960
+
+# Organization is optional on the dataset form: some members prefer not to
+# be named publicly (e.g. FCRA sensitivities in India). Adds a
+# "No Organization" choice. Datasets without one are always public.
+ORGANIZATION_OPTIONAL = True
