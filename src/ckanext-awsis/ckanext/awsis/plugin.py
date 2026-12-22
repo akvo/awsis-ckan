@@ -109,6 +109,10 @@ class AwsisPlugin(plugins.SingletonPlugin, toolkit.DefaultDatasetForm):
         return ['dataset']
 
     def _modify_package_schema(self, schema):
+        # First: core's __before ends with `ignore`, which stops the list
+        schema['__before'] = [validators.public_if_no_organization] + (
+            schema.get('__before', [])
+        )
         schema.update(
             {
                 TYPE_OF_RESOURCE: [
