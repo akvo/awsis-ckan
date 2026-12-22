@@ -37,9 +37,7 @@ class AwsisPlugin(plugins.SingletonPlugin, toolkit.DefaultDatasetForm):
             config_['ckan.auth.create_unowned_dataset'] = True
             # Only organization members may create datasets, as before;
             # they can now leave the organization empty
-            config_[
-                'ckan.auth.create_dataset_if_not_in_organization'
-            ] = False
+            config_['ckan.auth.create_dataset_if_not_in_organization'] = False
 
     # IConfigurable
     def configure(self, config_):
