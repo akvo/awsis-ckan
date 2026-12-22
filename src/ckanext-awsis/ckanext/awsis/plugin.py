@@ -4,7 +4,7 @@ from collections import OrderedDict
 import ckan.plugins as plugins
 import ckan.plugins.toolkit as toolkit
 
-from ckanext.awsis import helpers, validators
+from ckanext.awsis import dataset_form, helpers, validators
 from ckanext.awsis.vocabularies import (
     THEMATIC_AREA,
     TYPE_OF_RESOURCE,
@@ -33,6 +33,11 @@ class AwsisPlugin(plugins.SingletonPlugin, toolkit.DefaultDatasetForm):
         toolkit.add_template_directory(config_, 'templates')
         toolkit.add_public_directory(config_, 'public')
         toolkit.add_resource('assets', 'awsis')
+        if dataset_form.ORGANIZATION_OPTIONAL:
+            config_['ckan.auth.create_unowned_dataset'] = True
+            # Only organization members may create datasets, as before;
+            # they can now leave the organization empty
+            config_['ckan.auth.create_dataset_if_not_in_organization'] = False
 
     # IConfigurable
     def configure(self, config_):
@@ -104,6 +109,10 @@ class AwsisPlugin(plugins.SingletonPlugin, toolkit.DefaultDatasetForm):
         return ['dataset']
 
     def _modify_package_schema(self, schema):
+        # First: core's __before ends with `ignore`, which stops the list
+        schema['__before'] = [validators.public_if_no_organization] + (
+            schema.get('__before', [])
+        )
         schema.update(
             {
                 TYPE_OF_RESOURCE: [

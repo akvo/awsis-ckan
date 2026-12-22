@@ -27,3 +27,16 @@ def year_of_publication(value):
             ).format(min=YEAR_OF_PUBLICATION_MIN, max=max_year)
         )
     return value
+
+
+def public_if_no_organization(key, data, errors, context):
+    """Make a dataset public when its organization is being cleared.
+
+    CKAN keeps the stored "private" flag when the form leaves Visibility
+    out (it is disabled once "No Organization" is chosen), so a private
+    dataset moved out of its organization would stay private and be
+    visible to sysadmins only.
+    """
+    owner_org = data.get(('owner_org',))
+    if owner_org is not None and not owner_org:
+        data[('private',)] = False
